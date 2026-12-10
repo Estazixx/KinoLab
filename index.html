@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,64 +9,41 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-
 <header class="site-header">
     <a class="logo" href="#">Kino<span>Lab</span></a>
-
     <form class="search" id="searchForm">
-        <input
-            id="movieInput"
-            type="search"
-            placeholder="Search movies..."
-        >
+        <input id="movieInput" type="search" placeholder="Search movies...">
         <button type="submit">Search</button>
     </form>
-
-    <button class="watchlist-nav" id="watchlistNav">
+    <button class="watchlist-nav" id="watchlistNav" type="button">
         ♡ Watchlist <span id="watchlistCount">0</span>
     </button>
+    <button class="account-button" id="accountButton" type="button">Login / Sign Up</button>
 </header>
 
 <nav class="main-nav">
-    <button class="nav-link active" data-view="home">Discover</button>
-    <button class="nav-link" data-view="popular">Popular</button>
-    <button class="nav-link" data-view="watchlist">My Watchlist</button>
+    <button class="nav-link active" data-view="home" type="button">Discover</button>
+    <button class="nav-link" data-view="popular" type="button">Popular</button>
+    <button class="nav-link" data-view="watchlist" type="button">My Watchlist</button>
 </nav>
 
 <main>
-
-    <!-- FEATURED MOVIE -->
-
     <section class="hero" id="hero">
         <div class="hero-content">
             <p class="eyebrow">KinoLab FEATURE</p>
             <p id="heroKicker">YOUR NEXT MOVIE NIGHT STARTS HERE</p>
-
             <h1 id="heroTitle">Discover something great.</h1>
-
             <p class="hero-meta" id="heroMeta"></p>
-
-            <p class="hero-plot" id="heroPlot">
-                Search for a movie, explore collections and save favorites.
-            </p>
-
+            <p class="hero-plot" id="heroPlot">Search for a movie, explore collections and save favorites.</p>
             <div class="hero-actions">
-                <button class="button button-primary" id="heroDetails" enabled>
-                    More information
-                </button>
-
-                <button class="button button-ghost" id="heroSave" enabled>
-                    ♡ Add to watchlist
-                </button>
+                <button class="button button-primary" id="heroDetails" type="button" disabled>More information</button>
+                <button class="button button-ghost" id="heroSave" type="button" disabled>♡ Add to watchlist</button>
             </div>
         </div>
-
         <div class="hero-poster-wrap">
             <img id="heroPoster" class="hero-poster" alt="" hidden>
         </div>
     </section>
-
-    <!-- CATEGORIES -->
 
     <section class="content-section">
         <div class="section-heading">
@@ -76,19 +52,16 @@
                 <h2>Explore collections</h2>
             </div>
         </div>
-
         <div class="category-list" id="categoryList">
-            <button class="category-chip selected" data-query="Batman">Superheroes</button>
-            <button class="category-chip" data-query="Toy Story">Family</button>
-            <button class="category-chip" data-query="The Conjuring">Horror</button>
-            <button class="category-chip" data-query="The Hangover">Comedy</button>
-            <button class="category-chip" data-query="Mission Impossible">Action</button>
-            <button class="category-chip" data-query="Interstellar">Sci-Fi</button>
-            <button class="category-chip" data-query="The Notebook">Romance</button>
+            <button class="category-chip selected" data-query="Batman" type="button">Superheroes</button>
+            <button class="category-chip" data-query="Toy Story" type="button">Family</button>
+            <button class="category-chip" data-query="The Conjuring" type="button">Horror</button>
+            <button class="category-chip" data-query="The Hangover" type="button">Comedy</button>
+            <button class="category-chip" data-query="Mission Impossible" type="button">Action</button>
+            <button class="category-chip" data-query="Interstellar" type="button">Sci-Fi</button>
+            <button class="category-chip" data-query="The Notebook" type="button">Romance</button>
         </div>
     </section>
-
-    <!-- POPULAR MOVIES -->
 
     <section class="content-section" id="popularSection">
         <div class="section-heading">
@@ -96,18 +69,12 @@
                 <p class="eyebrow">FAN FAVORITES</p>
                 <h2>Popular picks</h2>
             </div>
-
-            <button class="text-button" id="refreshPopular">
-                Refresh picks →
-            </button>
+            <button class="text-button" id="refreshPopular" type="button">Refresh picks →</button>
         </div>
-
         <div class="movie-grid" id="popularGrid">
             <p class="status-message">Loading movies...</p>
         </div>
     </section>
-
-    <!-- SEARCH RESULTS -->
 
     <section class="content-section" id="resultsSection">
         <div class="section-heading">
@@ -116,32 +83,96 @@
                 <h2 id="resultsTitle">Discover movies</h2>
             </div>
         </div>
-
         <div class="movie-grid" id="movieResult">
-            <p class="empty-state">
-                Search for a movie or choose a collection above.
-            </p>
+            <p class="empty-state">Search for a movie or choose a collection above.</p>
         </div>
-
         <div class="pagination" id="pagination"></div>
     </section>
-
 </main>
 
 <footer class="site-footer">
-    <a class="logo" href="#">MOVIE<span>REC</span></a>
+    <a class="logo" href="#">Kino<span>Lab</span></a>
     <p>Discover movies. Save favorites. Plan your next movie night.</p>
     <small>Movie data provided by OMDb.</small>
 </footer>
 
-<!-- MOVIE DETAILS POPUP -->
-
 <dialog class="details-dialog" id="detailsDialog">
-    <button class="dialog-close" id="dialogClose">x</button>
+    <button class="dialog-close" id="dialogClose" type="button">×</button>
     <div id="detailsContent"></div>
 </dialog>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- LOGIN / SIGNUP POPUP -->
+<div class="auth-overlay" id="authOverlay" aria-hidden="true">
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="auth-close" id="authClose" type="button" aria-label="Close">×</button>
+
+        <div class="auth-brand" id="authTitle">Kino<span>Lab</span></div>
+        <p class="auth-subtitle">Your personal movie universe.</p>
+
+        <div class="auth-tabs" id="authTabs">
+            <button class="auth-tab active" id="loginTab" type="button">Login</button>
+            <button class="auth-tab" id="signupTab" type="button">Sign Up</button>
+        </div>
+
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+
+        <form id="loginForm" class="auth-form">
+            <label for="loginEmail">Email address</label>
+            <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="username" required>
+
+            <label for="loginPassword">Password</label>
+            <div class="password-wrapper">
+                <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="password-toggle" data-target="loginPassword">Show</button>
+            </div>
+
+            <button type="submit" class="auth-submit">Login to KinoLab</button>
+            <p class="auth-switch">
+                Don't have an account?
+                <button type="button" id="goSignup">Sign up</button>
+            </p>
+        </form>
+
+        <form id="signupForm" class="auth-form" hidden>
+            <label for="signupName">Your name</label>
+            <input id="signupName" type="text" placeholder="Enter your name" autocomplete="name" minlength="2" maxlength="40" required>
+
+            <label for="signupEmail">Email address</label>
+            <input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+            <label for="signupPassword">Password</label>
+            <div class="password-wrapper">
+                <input id="signupPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+                <button type="button" class="password-toggle" data-target="signupPassword">Show</button>
+            </div>
+
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" type="password" placeholder="Repeat your password" autocomplete="new-password" minlength="8" required>
+
+            <button type="submit" class="auth-submit">Create Account</button>
+            <p class="auth-switch">
+                Already have an account?
+                <button type="button" id="goLogin">Login</button>
+            </p>
+        </form>
+
+        <div id="accountProfile" hidden>
+            <div class="profile-avatar" id="profileAvatar">K</div>
+            <h2 id="profileName">Welcome!</h2>
+            <p id="profileEmail"></p>
+
+            <div class="profile-info">
+                <span>My personal watchlist</span>
+                <strong id="profileWatchlistCount">0 movies</strong>
+            </div>
+
+            <button class="auth-submit" id="profileWatchlist" type="button">View My Watchlist</button>
+            <button class="logout-button" id="logoutButton" type="button">Log Out</button>
+        </div>
+    </section>
+</div>
 
 </body>
 </html>
